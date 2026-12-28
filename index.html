@@ -1,0 +1,37 @@
+<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>手紙と鍵</title><link rel="stylesheet" href="styles.css"><script src="crypto.js" defer></script><script src="app.js" defer></script></head><body>
+<svg class="symbols" aria-hidden="true"><defs>
+<symbol id="key" viewBox="0 0 100 70"><circle cx="27" cy="30" r="18"/><circle cx="27" cy="30" r="6" fill="var(--paper)" stroke="none"/><path d="M45 30H91V43H78V35H65V44H55V30Z"/></symbol>
+<symbol id="key-public" viewBox="0 0 100 70"><rect x="8" y="10" width="38" height="38" rx="3" fill="none" stroke="currentColor" stroke-width="8"/><path d="M46 29h45v12H78v-7H65v10H54V29Z"/></symbol>
+<symbol id="key-private" viewBox="0 0 100 70"><path d="M27 4 51 28 27 52 3 28Z"/><path d="m27 18 10 10-10 10-10-10Z" fill="var(--paper)" stroke="none"/><path d="M50 28h41v12H78v-6H67v11H55V28Z"/></symbol>
+<symbol id="lock" viewBox="0 0 60 70"><path d="M15 30V21a15 15 0 0 1 30 0v9" fill="none" stroke="currentColor" stroke-width="7"/><rect x="6" y="28" width="48" height="37" rx="8"/><circle cx="30" cy="44" r="5" fill="var(--paper)"/></symbol>
+<symbol id="mail" viewBox="0 0 140 110"><path class="paper" d="M22 64V9h96v55"/><path d="M38 26h64M38 37h49" fill="none" stroke="currentColor" stroke-width="3" opacity=".3"/><rect x="5" y="39" width="130" height="65" rx="8" class="envelope"/><path d="m7 43 63 39 63-39M7 100l43-29m83 29L90 71" fill="none" stroke="currentColor" stroke-width="2.5"/></symbol>
+<symbol id="arrow" viewBox="0 0 24 24"><path d="M4 12h15m-6-6 6 6-6 6" fill="none" stroke="currentColor" stroke-width="2"/></symbol>
+<symbol id="person" viewBox="0 0 260 310"><path d="M73 285 82 163Q88 133 118 133h29q34 0 44 30l13 122" class="shirt"/><path d="M112 121v20q17 16 32 0v-23" class="skin"/><ellipse cx="128" cy="84" rx="39" ry="47" class="skin"/><path d="M89 86q-18-61 35-62 51-2 47 57l-17-16-8-22q-22 24-53 18Z" fill="var(--ink)"/><path d="M108 83h3m28 0h3m-27 21q13 10 24-2" fill="none" stroke="var(--ink)" stroke-width="3" stroke-linecap="round"/><g class="arm"><path d="m180 161 20 60 36 23" fill="none" stroke="var(--ink)" stroke-width="28" stroke-linecap="round"/><path d="m198 219 38 25" fill="none" stroke="var(--paper)" stroke-width="22" stroke-linecap="round"/><circle cx="239" cy="246" r="13" class="skin"/></g><path d="m86 162-22 72 13 29" fill="none" stroke="var(--ink)" stroke-width="25" stroke-linecap="round"/><path d="m66 232 11 31" fill="none" stroke="var(--paper)" stroke-width="19" stroke-linecap="round"/></symbol>
+<symbol id="friend-person" viewBox="0 0 260 310">
+<path d="M67 285 77 171q5-27 39-35h30q36 8 43 35l15 114" class="friend-shirt"/>
+<path d="m101 138 27 34 29-34-10-14h-37Z" class="hood"/>
+<path d="M113 119v19q15 14 29 0v-21" class="skin"/>
+<ellipse cx="128" cy="86" rx="40" ry="45" class="skin"/>
+<path d="M86 83q-10-19 3-27-6-20 13-25 9-19 27-9 20-13 30 5 23 0 20 22 13 12-5 35l-9-22q-14 4-21-12-14 14-31 4l-17 24Z" fill="var(--ink)"/>
+<g fill="none" stroke="var(--ink)" stroke-width="3"><rect x="96" y="76" width="25" height="19" rx="7"/><rect x="135" y="76" width="25" height="19" rx="7"/><path d="M121 82h14m-21 25q14 12 29-1"/></g>
+<path d="M116 166v36m25-36v36" fill="none" stroke="var(--ink)" stroke-width="3" stroke-linecap="round"/>
+<path d="m101 242 8-19h40l9 19" fill="none" stroke="var(--ink)" stroke-width="2.5"/>
+<g class="arm"><path d="m182 166 19 55 35 23" fill="none" stroke="var(--ink)" stroke-width="29" stroke-linecap="round"/><path d="m182 166 18 54 20 14" fill="none" stroke="#d4d4da" stroke-width="23" stroke-linecap="round"/><circle cx="239" cy="246" r="13" class="skin"/></g>
+<path d="m83 169-18 64 11 29" fill="none" stroke="var(--ink)" stroke-width="28" stroke-linecap="round"/><path d="m83 169-18 64 11 29" fill="none" stroke="#d4d4da" stroke-width="22" stroke-linecap="round"/>
+</symbol>
+</defs></svg>
+<header><span class="wordmark">root.jp</span><nav aria-label="暗号方式"><button id="symmetric" class="selected" aria-pressed="true">共通鍵方式</button><button id="public" aria-pressed="false">公開鍵方式</button></nav><button id="reset" class="reset" aria-label="最初から">↻</button></header>
+<main><section id="scene" class="scene" aria-label="あなたと友達が手紙と鍵をやり取りする実験">
+<div class="progress" aria-label="進み具合"><span>✎</span><span>⚿</span><span>▣</span><span>➜</span><span>✓</span></div>
+<div class="human you"><span>あなた</span><svg aria-hidden="true"><use href="#person"/></svg></div><div class="human friend"><span>友達</span><svg aria-hidden="true"><use href="#friend-person"/></svg></div>
+<div class="desk" aria-hidden="true"></div><div id="target" class="target" aria-hidden="true"></div>
+<button id="friend-key" class="prop key friend-key" aria-label="友達の鍵をあなたに渡す" hidden><svg aria-hidden="true"><use href="#key"/></svg><span>共通鍵</span></button>
+<button id="secret-key" class="prop key secret-key" aria-label="秘密鍵で手紙を開ける" hidden><svg aria-hidden="true"><use href="#key-private"/></svg><span>秘密鍵</span></button>
+<button id="your-key" class="prop key your-key" aria-label="鍵を手紙に使う" hidden><svg aria-hidden="true"><use href="#key"/></svg><span>共通鍵</span></button>
+<button id="letter" class="prop letter" aria-label="手紙を書く"><svg aria-hidden="true" viewBox="0 0 140 110"><g class="sheet"><path d="M22 75V8h96v67Z" fill="var(--paper)"/><path d="M38 25h64M38 36h49" fill="none" stroke="currentColor" stroke-width="3" opacity=".3"/></g><rect x="5" y="40" width="130" height="64" rx="7" class="envelope"/><path d="M7 100 70 59l63 41" fill="none" stroke="currentColor" stroke-width="2.5"/><path class="flap" d="M5 40 70 3l65 37Z" fill="var(--paper)"/></svg><svg class="seal" aria-hidden="true" viewBox="0 0 60 70"><path class="shackle" d="M15 30V21a15 15 0 0 1 30 0v9" fill="none" stroke="currentColor" stroke-width="7"/><rect x="6" y="28" width="48" height="37" rx="8"/><circle cx="30" cy="44" r="5" fill="var(--paper)"/></svg><span id="letter-mark">✎</span></button>
+<output id="notice" class="notice" aria-live="polite"></output>
+<div class="controls"><button id="action" class="action">手紙を書く <svg aria-hidden="true"><use href="#arrow"/></svg></button></div>
+<p id="error" role="alert" hidden></p><p id="accessible-status" class="sr-only" aria-live="polite"></p>
+</section></main>
+<dialog id="editor"><form id="letter-form"><button type="button" id="close" class="close" aria-label="閉じる">×</button><div class="paper-heading">✎</div><label class="sr-only" for="message">友達への手紙</label><textarea id="message" maxlength="60" rows="5" placeholder="友達へのメッセージ…">明日、図書館で会おう。</textarea><button id="commit" class="action" type="submit">できた <svg aria-hidden="true"><use href="#arrow"/></svg></button></form></dialog>
+</body></html>
