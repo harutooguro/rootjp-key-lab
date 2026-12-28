@@ -74,3 +74,41 @@ test('Unknown modes and key selections fail clearly', async () => {
   await lesson.prepare(); lesson.share(); await lesson.encrypt('test');
   await assert.rejects(lesson.decrypt('unknown'), TypeError);
 });
+
+const { HybridLesson } = require('../crypto.js');
+test('hybrid: wrapped session key is recovered before AES encrypts the message', async () => {
+  const l = new HybridLesson();
+  await assert.rejects(l.encrypt('早すぎる'), /Unwrap/);
+  await l.prepare(); l.share();
+  const wrapped = await l.wrapSessionKey();
+  assert.equal(wrapped.byteLength, 256);
+  assert.equal(l.packet, null);
+  await assert.rejects(l.encrypt('まだ開封前'), /Unwrap/);
+  await l.unwrapSessionKey();
+  const p = await l.encrypt('手紙の中身は共通鍵で守る🔑');
+  assert.equal(p.algorithm, 'AES-GCM');
+  assert.equal(p.iv.length, 12);
+  assert.equal(await l.decrypt(), '手紙の中身は共通鍵で守る🔑');
+});
+test('hybrid: public key cannot unwrap; private RSA key cannot decrypt AES data', async () => {
+  const l = new HybridLesson(); await l.prepare(); l.share(); await l.wrapSessionKey();
+  await assert.rejects(l.unwrapSessionKey('public'), {code:'KEY_MISMATCH'});
+  assert.equal(l.phase, 3);
+  await l.unwrapSessionKey(); await l.encrypt('役割分担');
+  await assert.rejects(l.decrypt('private'), {code:'KEY_MISMATCH'});
+  await assert.rejects(l.decrypt('public'), {code:'KEY_MISMATCH'});
+  assert.equal(await l.decrypt(), '役割分担');
+});
+test('hybrid: packet copies, repeat encryption, message edit and input limits', async () => {
+  const l = new HybridLesson(); await l.prepare(); l.share();
+  const wrapped = await l.wrapSessionKey(); new Uint8Array(wrapped).fill(0);
+  await l.unwrapSessionKey();
+  await assert.rejects(l.encrypt(''), {code:'MESSAGE_LENGTH'});
+  await assert.rejects(l.encrypt('a'.repeat(191)), {code:'MESSAGE_LENGTH'});
+  const first = await l.encrypt('同じ文'); await l.decrypt();
+  const second = await l.encrypt('同じ文'); assert.notDeepEqual(first.iv, second.iv);
+  const copy = l.packet; copy.iv.fill(0); new Uint8Array(copy.ciphertext).fill(0);
+  assert.equal(await l.decrypt(), '同じ文');
+  l.clearMessage(); assert.equal(l.packet, null);
+  await l.encrypt('変更'); assert.equal(await l.decrypt(), '変更');
+});

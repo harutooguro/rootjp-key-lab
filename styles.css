@@ -16,3 +16,6 @@
 @keyframes flap-open{0%,35%{transform:scaleY(-1)}75%,100%{transform:scaleY(1)}}
 @keyframes paper-out{0%,65%{transform:translateY(30px);opacity:0}100%{transform:translateY(0);opacity:1}}
 @media(prefers-reduced-motion:reduce){.target.guiding,.target.near{box-shadow:0 0 0 5px #e2483d20}.letter.sealing .flap{transform:scaleY(-1)}.letter.unsealing .flap{transform:scaleY(1)}}
+.sender-session{left:14%;top:61%}.receiver-session{left:67%;top:53%}.key-packet small{position:absolute;left:50%;top:110%;transform:translateX(-50%);font-size:12px;white-space:nowrap;font-weight:700}.hybrid-mode .progress{gap:14px}
+@media(max-width:600px){header{height:108px;display:grid;grid-template-columns:1fr 34px;grid-template-rows:40px 44px;gap:0 12px;padding:6px 16px}header .wordmark{grid-column:1;grid-row:1}header .reset{grid-column:2;grid-row:1}header nav{grid-column:1 / -1;grid-row:2;justify-content:center;gap:20px;height:44px}header nav button{font-size:12px}.scene{height:calc(100svh - 108px)}.sender-session{left:12%;top:62%;width:62px}.hybrid-mode .progress{gap:8px}.hybrid-mode .progress span{width:20px;font-size:18px}}
+.hybrid-data .sender-session{left:33%;top:53%}@media(max-width:600px){.hybrid-data .sender-session{left:30%;top:53%}}

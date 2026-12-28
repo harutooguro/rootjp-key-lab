@@ -38,3 +38,18 @@ http://localhost:8765/key-lab.html を開きます。
 - 施錠時は紙・封筒のふた・錠、開封時は錠・ふた・紙の順に動きます。
 - 共通鍵は丸、公開鍵は四角、秘密鍵はひし形。色に加えて形でも識別できます。
 - 動きを減らすOS設定では、アニメーションを省略して操作できます。
+
+## ハイブリッド方式
+
+「ハイブリッド方式」を選ぶと、次の順で体験できます。
+
+1. 友達がRSAの鍵ペアを作り、公開鍵だけをあなたに渡す。
+2. あなたが共通鍵（AESのセッションキー）を作り、友達の公開鍵で包む。
+3. 包んだ共通鍵を友達に渡し、友達が秘密鍵で取り出す。
+4. その後の手紙は、双方の共通鍵で暗号化・復号する。
+
+鍵を包む処理はWeb Crypto APIのRSA-OAEP wrapKey / unwrapKey、手紙の処理はAES-GCMです。送る側のAES鍵はwrapKeyに必要なためエクスポート可能として生成しますが、クラス内部だけに保持し、平文の鍵を画面・保存領域・ネットワークに出しません。受け取ったAES鍵とRSA秘密鍵はエクスポート不可です。
+
+この図は「公開鍵で共通鍵を保護して配送する」モデルです。公開鍵の真正性は確認済みと仮定し、証明書・CAによる本人確認は実装していません。TLS 1.3のハンドシェイクそのものではありません。TLS 1.3では、共通鍵をRSAでそのまま送るのではなく、通常は鍵共有で得た秘密から通信鍵を導出します。「弱点がすべて消える」という意味ではなく、それぞれの役割を組み合わせる設計です。
+
+参考：[MDN wrapKey](https://developer.mozilla.org/en-US/docs/Web/API/SubtleCrypto/wrapKey)、[MDN unwrapKey](https://developer.mozilla.org/en-US/docs/Web/API/SubtleCrypto/unwrapKey)、[TLSのハンドシェイク](https://www.cloudflare.com/learning/ssl/what-happens-in-a-tls-handshake/)。

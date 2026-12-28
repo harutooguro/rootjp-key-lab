@@ -20,7 +20,7 @@
 <path d="m83 169-18 64 11 29" fill="none" stroke="var(--ink)" stroke-width="28" stroke-linecap="round"/><path d="m83 169-18 64 11 29" fill="none" stroke="#d4d4da" stroke-width="22" stroke-linecap="round"/>
 </symbol>
 </defs></svg>
-<header><span class="wordmark">root.jp</span><nav aria-label="暗号方式"><button id="symmetric" class="selected" aria-pressed="true">共通鍵方式</button><button id="public" aria-pressed="false">公開鍵方式</button></nav><button id="reset" class="reset" aria-label="最初から">↻</button></header>
+<header><span class="wordmark">root.jp</span><nav aria-label="暗号方式"><button id="symmetric" class="selected" aria-pressed="true">共通鍵方式</button><button id="public" aria-pressed="false">公開鍵方式</button><button id="hybrid" aria-pressed="false">ハイブリッド方式</button></nav><button id="reset" class="reset" aria-label="最初から">↻</button></header>
 <main><section id="scene" class="scene" aria-label="あなたと友達が手紙と鍵をやり取りする実験">
 <div class="progress" aria-label="進み具合"><span>✎</span><span>⚿</span><span>▣</span><span>➜</span><span>✓</span></div>
 <div class="human you"><span>あなた</span><svg aria-hidden="true"><use href="#person"/></svg></div><div class="human friend"><span>友達</span><svg aria-hidden="true"><use href="#friend-person"/></svg></div>
@@ -29,6 +29,9 @@
 <button id="secret-key" class="prop key secret-key" aria-label="秘密鍵で手紙を開ける" hidden><svg aria-hidden="true"><use href="#key-private"/></svg><span>秘密鍵</span></button>
 <button id="your-key" class="prop key your-key" aria-label="鍵を手紙に使う" hidden><svg aria-hidden="true"><use href="#key"/></svg><span>共通鍵</span></button>
 <button id="letter" class="prop letter" aria-label="手紙を書く"><svg aria-hidden="true" viewBox="0 0 140 110"><g class="sheet"><path d="M22 75V8h96v67Z" fill="var(--paper)"/><path d="M38 25h64M38 36h49" fill="none" stroke="currentColor" stroke-width="3" opacity=".3"/></g><rect x="5" y="40" width="130" height="64" rx="7" class="envelope"/><path d="M7 100 70 59l63 41" fill="none" stroke="currentColor" stroke-width="2.5"/><path class="flap" d="M5 40 70 3l65 37Z" fill="var(--paper)"/></svg><svg class="seal" aria-hidden="true" viewBox="0 0 60 70"><path class="shackle" d="M15 30V21a15 15 0 0 1 30 0v9" fill="none" stroke="currentColor" stroke-width="7"/><rect x="6" y="28" width="48" height="37" rx="8"/><circle cx="30" cy="44" r="5" fill="var(--paper)"/></svg><span id="letter-mark">✎</span></button>
+<button id="sender-session" class="prop key sender-session" aria-label="あなたの共通鍵を手紙に使う" hidden><svg aria-hidden="true"><use href="#key"/></svg><span>共通鍵</span></button>
+<button id="receiver-session" class="prop key receiver-session" aria-label="友達の共通鍵で手紙を開ける" hidden><svg aria-hidden="true"><use href="#key"/></svg><span>共通鍵</span></button>
+<button id="key-packet" class="prop letter key-packet locked" aria-label="公開鍵で包んだ共通鍵を友達へ渡す" hidden><svg aria-hidden="true" viewBox="0 0 140 110"><rect x="5" y="40" width="130" height="64" rx="8" class="envelope"/><path d="m7 43 63 39 63-39M7 100l43-29m83 29L90 71" fill="none" stroke="currentColor" stroke-width="2.5"/></svg><svg class="seal" aria-hidden="true"><use href="#lock"/></svg><small>共通鍵</small></button>
 <output id="notice" class="notice" aria-live="polite"></output>
 <div class="controls"><button id="action" class="action">手紙を書く <svg aria-hidden="true"><use href="#arrow"/></svg></button></div>
 <p id="error" role="alert" hidden></p><p id="accessible-status" class="sr-only" aria-live="polite"></p>
